@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passgen-cli"
+version = "0.1.0"
+description = "Strong passwords and memorable passphrases from your terminal"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Martins Oyedele" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/oyedelemartins480-lab/passgen-cli"
+
+[project.scripts]
+passgen = "passgen.cli:main"
+
+[tool.setuptools]
+packages = ["passgen"]
+
+[tool.setuptools.package-data]
+passgen = ["words.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

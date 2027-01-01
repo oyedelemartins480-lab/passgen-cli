@@ -19,6 +19,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-v", "--verbose", action="store_true", help="show strength on stderr")
     a = ap.parse_args(argv)
 
+    if a.count < 1:
+        ap.error("--count must be at least 1")
+
     try:
         for _ in range(a.count):
             if a.words is not None:

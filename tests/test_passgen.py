@@ -54,3 +54,9 @@ def test_only_the_password_goes_to_stdout(capsys):
 def test_crack_time_units():
     assert core.crack_time(40) == "1 seconds"
     assert "years" in core.crack_time(90)
+
+
+@pytest.mark.parametrize("count", ["0", "-3"])
+def test_count_must_be_positive(count):
+    with pytest.raises(SystemExit):
+        main(["-n", count])
